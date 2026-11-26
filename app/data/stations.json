@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "name": "K100", 
+        "url": "https://ice-11.spilarinn.is/kaninnmobile", 
+        "type": "mpeg",
+        "image": "k100.png"
+    },
+    { 
+        "id": 2,
+        "name": "Létt Bylgjan", 
+        "url": "http://icecast.365net.is:8000/orbLettBylgjan.aac", 
+        "type": "acc",
+        "image": "lett_bylgjan.png"
+    },
+    { 
+        "id": 3,
+        "name": "Útvarp Saga", 
+        "url": "https://stream.utvarpsaga.is/Hljodver", 
+        "type": "mpeg",
+        "image": "utvarp_saga.png"
+    },
+    { 
+        "id": 4,
+        "name": "Suðurland FM", 
+        "url": "http://178.19.58.119:1818/", 
+        "type": "mpeg",
+        "image": "sudurland_fm.png"
+    },
+    { 
+        "id": 5,
+        "name": "Radio Flash Back", 
+        "url": "https://ice-11.spilarinn.is/flashback", 
+        "type": "mpeg",
+        "image": "flash_back.png"
+    },
+    { 
+        "id": 6,
+        "name": "Kiss FM", 
+        "url": "https://ice-11.spilarinn.is/truv2", 
+        "type": "mpeg",
+        "image": "kiss_fm.png"
+    }
+]
