@@ -12,15 +12,19 @@ const StationCard = ({ station }: { station: Station }) => {
         throw new Error('PlayerContext must be used within a PlayerProvider');
     }
 
-    const { setCurrentStation } = context;
+    const { currentStation, setCurrentStation } = context;
 
     const chooseStation = () => {
-        setCurrentStation(station)
+        if (station != currentStation) setCurrentStation(station);
     };
 
+    const isActive = currentStation == station ? "outline-2 font-bold box-content cursor-auto" : 'cursor-pointer hover:bg-gray-400';
+
     return(
-        <div className="flex w-screen flex-row align-middle hover:bg-slate-700" key={station.id} onClick={chooseStation}>
+        <div className={`flex w-8/9 h-13 flex-row align-middle bg-gray-500 m-auto rounded-2xl overflow-hidden mb-2 ${isActive}`}
+            key={station.id} onClick={chooseStation}>
             <Image
+                className=""
                 src={"/" + station.image}
                 alt={station.name}
                 width={90}

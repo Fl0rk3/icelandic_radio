@@ -11,7 +11,7 @@ const StationList: React.FC = () => {
         />
     );
     return(
-        <div className="flex w-screen flex-col justify-around mb-auto">
+        <div className="w-screen mb-auto overflow-auto scrollbar-thin scrollbar-track-gray-900 scrollbar-thumb-gray-500 pt-2">
             {stationsItems}
         </div>
     )

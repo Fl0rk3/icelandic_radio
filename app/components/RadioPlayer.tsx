@@ -35,6 +35,7 @@ const RadioPlayer = () => {
         setVolume(vol)
         if (audioRef.current) {
             audioRef.current.volume = vol / 100;
+            window.settings?.set('volume', vol);
         }
     };
 
@@ -42,16 +43,21 @@ const RadioPlayer = () => {
         if (volume > 0) {
             setOldVolume(volume);
             setVolume(0);
+            window.settings?.set('volume', 0);
         } else {
             setVolume(oldVolume);
+            window.settings?.set('volume', oldVolume);
         }
     };
 
     useEffect(() => {
-        if(audioRef.current) {
-            audioRef.current.volume = volume / 100;
-        }
-    }, [volume]);
+        window.settings?.get('volume').then((value) => {
+            if(audioRef.current) {
+                audioRef.current.volume = value / 100;
+                setVolume(value)
+            }
+        }).catch(console.error);
+    }, );
 
     useEffect(() => {
         const audio = audioRef.current;
@@ -73,14 +79,14 @@ const RadioPlayer = () => {
     }, [currentStation]);
 
     return(
-        <div className="w-screen h-22 flex flex-col justify-between align-middle bg-gray-700 pt-2">
+        <div className="w-screen flex flex-col justify-between align-middle bg-gray-900">
             <audio ref={audioRef} />
 
             <div className="w-screen flex flex-row justify-between align-middle">
                 <div className="flex flex-row">
                     {currentStation ?
                         <Image
-                            className="h-auto w-auto"
+                            className=""
                             src={currentStation ? "/" + currentStation.image : "/none"}
                             alt={currentStation ? currentStation.name : "no station selected"}
                             width={90}
@@ -94,7 +100,7 @@ const RadioPlayer = () => {
                 </div>
 
                 <Image
-                    className="h-auto w-auto dark:invert flex flex-col justify-center mr-3 m-auto"
+                    className="dark:invert flex flex-col justify-center mr-3 m-auto"
                     src={isPlaying ? "/pause.png" : "/play.png"}
                     alt="Player Button"
                     width={47}
@@ -103,10 +109,10 @@ const RadioPlayer = () => {
                 />
             </div>
 
-            <div className="flex flex-row w-screen">
+            <div className="flex flex-row w-screen bg-black">
 
                 <Image
-                    className="h-auto w-auto dark:invert flex flex-col justify-center m-auto ml-2"
+                    className="dark:invert flex flex-col justify-center m-auto ml-2"
                     src={volume>0 ? "/volume.png" : "/mute.png"}
                     alt="Mute Button"
                     width={20}

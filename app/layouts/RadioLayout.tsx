@@ -15,14 +15,14 @@ export default function RadioLayout() {
     const [currentStation, setCurrentStation] = useState<Station | null>(null)
 
     return (
-        <div className="h-screen w-screen flex flex-col justify-between bg-gray-900">
+        <div className="h-screen w-screen flex flex-col justify-between bg-gray-700 select-none">
             <PlayerContext.Provider
                 value={{
                     currentStation,
                     setCurrentStation
                 }}
             >
-                <header className="flex justify-center text-4xl pt-2 pb-2">
+                <header className="flex justify-center text-4xl pt-2 pb-2 bg-gray-900 w-screen">
                     Útvarp Ísland
                 </header>
                 
