@@ -26,8 +26,14 @@ function createWindow() {
         resizable: false
     });
 
-    win.loadURL('http://localhost:3000');
     win.setMenuBarVisibility(false);
+    if (app.isPackaged) {
+        win.loadFile(path.join(app.getAppPath(), 'out', 'index.html'));
+    } else {
+        win.loadURL("https://localhost:3000");
+    }
+
+    win.webContents.openDevTools({ mode: 'detach' });
 }
 
 app.on("ready", () => {

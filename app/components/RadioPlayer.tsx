@@ -87,7 +87,7 @@ const RadioPlayer = () => {
                     {currentStation ?
                         <Image
                             className=""
-                            src={currentStation ? "/" + currentStation.image : "/none"}
+                            src={currentStation ? "./" + currentStation.image : ""}
                             alt={currentStation ? currentStation.name : "no station selected"}
                             width={90}
                             height={80}
@@ -101,7 +101,7 @@ const RadioPlayer = () => {
 
                 <Image
                     className="dark:invert flex flex-col justify-center mr-3 m-auto"
-                    src={isPlaying ? "/pause.png" : "/play.png"}
+                    src={isPlaying ? "./pause.png" : "./play.png"}
                     alt="Player Button"
                     width={47}
                     height={47}
@@ -113,7 +113,7 @@ const RadioPlayer = () => {
 
                 <Image
                     className="dark:invert flex flex-col justify-center m-auto ml-2"
-                    src={volume>0 ? "/volume.png" : "/mute.png"}
+                    src={volume>0 ? "./volume.png" : "./mute.png"}
                     alt="Mute Button"
                     width={20}
                     height={20}

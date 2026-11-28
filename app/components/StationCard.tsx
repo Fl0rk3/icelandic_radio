@@ -25,7 +25,7 @@ const StationCard = ({ station }: { station: Station }) => {
             key={station.id} onClick={chooseStation}>
             <Image
                 className=""
-                src={"/" + station.image}
+                src={"./" + station.image}
                 alt={station.name}
                 width={90}
                 height={80}
