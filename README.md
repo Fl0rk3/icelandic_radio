@@ -160,13 +160,14 @@ Release assets should identify their version and CPU architecture. Platform supp
 
 ## Version History
 
-### 1.0.0 — Current Source Version
+### 1.0.1 — Initial Release
 - A selection of six Icelandic radio stations.
 - Automatic playback on station selection.
 - Play and pause controls.
 - Volume adjustment with local persistence in Electron.
 - Station logos and active station highlighting.
 - A compact Electron window and a Next.js interface.
+- Update checks at startup, with user confirmation before downloading and installing updates.
 
 ## Author
 
