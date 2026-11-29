@@ -1,11 +1,41 @@
 {
   "name": "icelandic-radio-streamer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "main/main.js",
   "author": "Florian Ficek",
+  "license": "MIT",
   "private": true,
   "build": {
-    "productName": "Útvarp Ísland"
+    "productName": "Útvarp Ísland",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main/**/*",
+      "out/**/*",
+      "public/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "allowElevation": true
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "public/icon.png",
+      "category": "AudioVideo"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Fl0rk3",
+      "repo": "icelandic_radio"
+    }
   },
   "scripts": {
     "dev": "next dev",
@@ -15,6 +45,7 @@
   },
   "dependencies": {
     "electron-store": "^12.0.0",
+    "electron-updater": "^6.8.11",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
