@@ -1,10 +1,13 @@
-# Utvarp Island
+# Útvarp Ísland
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](./LICENSE.md)
+[![Platforms](https://img.shields.io/badge/desktop-Windows%20%7C%20Linux-blue)](https://github.com/Fl0rk3/icelandic_radio/releases/latest)
+![GitHub Release](https://img.shields.io/github/v/release/Fl0rk3/icelandic_radio)
+
 
 **Icelandic radio in a compact desktop player.**
 
-Utvarp Island is an internet radio player built with Electron, Next.js, and React. Browse a curated selection of Icelandic stations and control playback from a single, compact window.
+Útvarp Ísland is an internet radio player built with Electron, Next.js, and React. Browse a curated selection of Icelandic stations and control playback from a single, compact window.
 
 ## Features
 
