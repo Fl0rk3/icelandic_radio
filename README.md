@@ -22,14 +22,14 @@ Streaming requires an internet connection and an available broadcast from the se
 
 ## Available Stations
 
-| Station | Logo asset |
+| Station | Url |
 | --- | --- |
-| K100 | `k100.png` |
-| Létt Bylgjan | `lett_bylgjan.png` |
-| Útvarp Saga | `utvarp_saga.png` |
-| Suðurland FM | `sudurland_fm.png` |
-| Radio Flash Back | `flash_back.png` |
-| Kiss FM | `kiss_fm.png` |
+| K100 | https://ice-11.spilarinn.is/kaninnmobile |
+| Létt Bylgjan | http://icecast.365net.is:8000/orbLettBylgjan.aac |
+| Útvarp Saga | https://stream.utvarpsaga.is/Hljodver |
+| Suðurland FM | http://178.19.58.119:1818/ |
+| Radio Flash Back | https://ice-11.spilarinn.is/flashback |
+| Kiss FM | https://ice-11.spilarinn.is/truv2 |
 
 Station definitions and stream URLs are maintained in `app/data/stations.json`.
 
