@@ -9,3 +9,7 @@ contextBridge.exposeInMainWorld('settings', {
   chrome: () => process.versions.chrome,
   electron: () => process.versions.electron
 })
+
+contextBridge.exposeInMainWorld('radioApi', {
+    getStations: () => ipcRenderer.invoke('get-stations')
+});

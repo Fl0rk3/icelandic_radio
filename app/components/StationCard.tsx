@@ -24,11 +24,12 @@ const StationCard = ({ station }: { station: Station }) => {
         <div className={`flex w-8/9 h-13 flex-row align-middle bg-gray-500 m-auto rounded-2xl overflow-hidden mb-2 ${isActive}`}
             key={station.id} onClick={chooseStation}>
             <Image
-                className=""
-                src={"./" + station.image}
+                className="h-13 w-auto"
+                src={"https://icelandic-radio-api.fly.dev/api/stationImages/160x85/" + station.logo}
                 alt={station.name}
                 width={90}
                 height={80}
+                unoptimized
             />
             <div className='flex flex-col justify-center text-2xl pl-4'>
                 {station.name}

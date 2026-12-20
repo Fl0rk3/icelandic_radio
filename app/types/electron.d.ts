@@ -1,3 +1,5 @@
+import Station from "../types/StationDataInterface";
+
 export {}
 
 declare global {
@@ -5,6 +7,9 @@ declare global {
         settings: {
             get: (key: string) => Promise<number>;
             set: (key: string, value: number) => Promise<void>;
+        },
+        radioApi: {
+            getStations: () => Promise<{stations: Station[]} | Station[]>;
         }
     }
 }

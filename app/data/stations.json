@@ -1,38 +1,84 @@
 [
     {
         "id": 1,
-        "name": "K100", 
-        "url": "https://ice-11.spilarinn.is/kaninnmobile", 
-        "image": "k100.png"
+        "name": "K100",
+        "category": "popular",
+        "frequency": 100.5,
+        "isRealFm": true,
+        "tags": [
+            "pop",
+            "hits",
+            "entertainment"
+        ],
+        "stream_url": "https://ice-11.spilarinn.is/kaninnmobile", 
+        "logo": "k100.png"
     },
     { 
         "id": 2,
-        "name": "Létt Bylgjan", 
-        "url": "http://icecast.365net.is:8000/orbLettBylgjan.aac", 
-        "image": "lett_bylgjan.png"
+        "name": "Léttbylgjan",
+        "category": "popular",
+        "frequency": 96.5,
+        "isRealFm": true,
+        "tags": [
+            "soft pop",
+            "easy listening"
+        ],
+        "stream_url": "https://ice-11.spilarinn.is/zlettbylgjan",
+        "logo": "lettbylgjan.png"
     },
     { 
         "id": 3,
-        "name": "Útvarp Saga", 
-        "url": "https://stream.utvarpsaga.is/Hljodver", 
-        "image": "utvarp_saga.png"
+        "name": "Útvarp Saga",
+        "category": "talk",
+        "frequency": 99.4,
+        "isRealFm": true,
+        "tags": [
+            "talk",
+            "news",
+            "debate"
+        ],
+        "stream_url": "https://stream.utvarpsaga.is/Hljodver", 
+        "logo": "utvarp_saga.png"
     },
     { 
         "id": 4,
-        "name": "Suðurland FM", 
-        "url": "http://178.19.58.119:1818/", 
-        "image": "sudurland_fm.png"
+        "name": "Suðurland FM",
+        "category": "niche",
+        "frequency": 96.3,
+        "isRealFm": true,
+        "tags": [
+            "regional",
+            "south iceland",
+            "pop"
+        ],
+        "stream_url": "http://178.19.58.119:1818/", 
+        "logo": "sudurland_fm.png"
     },
     { 
         "id": 5,
-        "name": "Radio Flash Back", 
-        "url": "https://ice-11.spilarinn.is/flashback", 
-        "image": "flash_back.png"
+        "name": "Radio Flash Back",
+        "category": "decades",
+        "frequency": 91.9,
+        "isRealFm": true,
+        "tags": [
+            "dance",
+            "club",
+            "electronic"
+        ],
+        "stream_url": "https://ice-11.spilarinn.is/flashback", 
+        "logo": "flash_back.png"
     },
     { 
         "id": 6,
-        "name": "Kiss FM", 
-        "url": "https://ice-11.spilarinn.is/truv2", 
-        "image": "kiss_fm.png"
+        "name": "Kiss FM",
+        "category": "niche",
+        "frequency": 104.5,
+        "isRealFm": true,
+        "tags": [
+            "pop",
+            "dance"
+        ],
+        "stream_url": "https://ice-11.spilarinn.is/truv2", 
+        "logo": "kiss_fm.png"
     }
 ]

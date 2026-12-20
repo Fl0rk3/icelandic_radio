@@ -7,6 +7,8 @@ import { PlayerContext } from "../layouts/RadioLayout";
 const RadioPlayer = () => {
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [isError, setIsError] = useState(false);
     const [volume, setVolume] = useState(20);
     const [oldVolume, setOldVolume] = useState(volume);
     const context = useContext(PlayerContext);
@@ -60,13 +62,14 @@ const RadioPlayer = () => {
     }, );
 
     useEffect(() => {
+        setIsError(false);
         const audio = audioRef.current;
 
         if (!audio || !currentStation) return;
 
         const playAudio = async () => {
             try {
-                audio.src = currentStation.url;
+                audio.src = currentStation.stream_url;
                 await audio.play();
                 setIsPlaying(true);
             } catch (err) {
@@ -80,22 +83,58 @@ const RadioPlayer = () => {
 
     return(
         <div className="w-screen flex flex-col justify-between align-middle bg-gray-900">
-            <audio ref={audioRef} />
+            <audio 
+                ref={audioRef} 
+                onLoadStart={() =>{
+                    setIsLoading(true);
+                    setIsPlaying(false);
+                }}
+                onPlaying={() => {
+                    setIsLoading(false);
+                    setIsPlaying(true);
+                }}
+                onError={(_err) =>{
+                    setIsLoading(false);
+                    setIsError(true);
+                }}
+            />
 
-            <div className="w-screen flex flex-row justify-between align-middle">
-                <div className="flex flex-row">
+            <div className="w-screen flex flex-row justify-between align-middle h-11.75">
+                <div className="flex flex-row h-">
                     {currentStation ?
-                        <Image
-                            className=""
-                            src={currentStation ? "./" + currentStation.image : ""}
-                            alt={currentStation ? currentStation.name : "no station selected"}
-                            width={90}
-                            height={80}
-                        />
-                        : ''
+                        isLoading || isError ?
+                            <div className="flex w-20 flex-row items-center justify-center overflow-hidden">
+                                <div className="scale-80 flex justify-center items-center content-center">
+                                    <Image
+                                        className="invert"
+                                        src={"./180-ring.svg"}
+                                        alt={"loading"}
+                                        height={47}
+                                        width={47}
+                                    />
+                                </div>
+                            </div>
+                        : 
+                            <Image
+                                className=""
+                                src={currentStation ? "https://icelandic-radio-api.fly.dev/api/stationImages/160x85/" + currentStation.logo : ""}
+                                alt={currentStation ? currentStation.name : "no station selected"}
+                                height={47}
+                                width={80}
+                            />
+                    : ''
                     }
                     <div className="flex flex-col justify-center text-1xl pl-4">
-                        {currentStation?.name}
+                        {currentStation ? 
+                            isLoading ?
+                                "Loading..."
+                            :
+                                isError ?
+                                    "Can't play this station."
+                                :
+                                    currentStation.name
+                        : ''
+                        }
                     </div>
                 </div>
 

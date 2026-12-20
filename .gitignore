@@ -40,3 +40,7 @@ yarn-error.log*
 next-env.d.ts
 
 /.vscode
+
+# test files
+/app/data/stations_copy.json
+
