@@ -36,7 +36,7 @@ const StationList: React.FC = () => {
             </div>
         );
 
-    const stationsItems = stations.map((station: Station, index) =>
+    const stationsItems = stations?.map((station: Station, index) =>
         <StationCard
             key={index}
             station={station}

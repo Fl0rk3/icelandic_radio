@@ -10,7 +10,7 @@ const appName = isProd ? 'Útvarp Ísland' : 'DEVELOPMENT BUILD';
 app.setName(appName);
 
 const stationsFile = path.join(app.getPath('userData'), 'stations.json');
-const stationsApi = 'https://icelandic-radio-api.fly.dev/api/stations';
+const stationsApi = 'https://icelandic-radio-api.florke15.workers.dev/api/stations';
 
 async function getStationsData() {
     let currentStations = null;
@@ -37,7 +37,7 @@ async function getStationsData() {
         }
     } catch (_err){
         console.log('Problem with API: ', _err.message);
-        return _err;
+        console.log(_err);
     }
 
     return currentStations;
@@ -147,7 +147,7 @@ app.whenReady().then(async () => {
                     "default-src 'self'; " +
                     scriptSrc + " " +
                     "style-src 'self' 'unsafe-inline'; " +
-                    "img-src 'self' data: https: http:; " +
+                    "img-src 'self' data: https://icelandic-radio-api.florke15.workers.dev; " +
                     "media-src 'self' https: http:; " +
                     "connect-src 'self' http://localhost:* https:;"
                 ],

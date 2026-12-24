@@ -117,7 +117,7 @@ const RadioPlayer = () => {
                         : 
                             <Image
                                 className=""
-                                src={currentStation ? "https://icelandic-radio-api.fly.dev/api/stationImages/160x85/" + currentStation.logo : ""}
+                                src={currentStation ? "https://icelandic-radio-api.florke15.workers.dev/api/stationImages/160x85/" + currentStation.logo : ""}
                                 alt={currentStation ? currentStation.name : "no station selected"}
                                 height={47}
                                 width={80}

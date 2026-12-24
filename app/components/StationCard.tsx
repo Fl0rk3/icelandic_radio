@@ -25,7 +25,7 @@ const StationCard = ({ station }: { station: Station }) => {
             key={station.id} onClick={chooseStation}>
             <Image
                 className="h-13 w-auto"
-                src={"https://icelandic-radio-api.fly.dev/api/stationImages/160x85/" + station.logo}
+                src={"https://icelandic-radio-api.florke15.workers.dev/api/stationImages/160x85/" + station.logo}
                 alt={station.name}
                 width={90}
                 height={80}
